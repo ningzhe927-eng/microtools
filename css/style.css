@@ -1,0 +1,450 @@
+/* 微工具 - 样式文件 */
+:root {
+    --primary-color: #3498db;
+    --primary-hover: #2980b9;
+    --bg-color: #f5f7fa;
+    --sidebar-bg: #2c3e50;
+    --sidebar-text: #ecf0f1;
+    --text-color: #333;
+    --border-color: #ddd;
+    --result-bg: #f8f9fa;
+    --success-color: #27ae60;
+    --error-color: #e74c3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 左侧导航 */
+.sidebar {
+    width: 220px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.logo {
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-menu {
+    flex: 1;
+    padding: 10px 0;
+    overflow-y: auto;
+}
+
+.nav-section {
+    padding: 15px 20px 8px;
+    font-size: 12px;
+    color: #95a5a6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.nav-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-item.active {
+    background: var(--primary-color);
+}
+
+.footer {
+    padding: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #7f8c8d;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* 右侧内容 */
+.main-content {
+    flex: 1;
+    margin-left: 220px;
+    padding: 30px;
+    max-width: calc(100% - 220px);
+}
+
+.tool-panel {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tool-panel h2 {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--text-color);
+    font-size: 22px;
+}
+
+/* 表单元素 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="datetime-local"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input[type="color"] {
+    width: 60px;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.form-group select {
+    background: white;
+    cursor: pointer;
+}
+
+.form-group input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* 按钮 */
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 12px 24px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: #95a5a6;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+.btn-group .btn {
+    margin: 0;
+}
+
+/* 结果展示 */
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--result-bg);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    word-break: break-all;
+    min-height: 50px;
+}
+
+.result:empty {
+    display: none;
+}
+
+/* 统计项 */
+.stat-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-item span {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+
+/* 差异比较 */
+.diff-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.diff-added {
+    background: #d4edda;
+    color: #155724;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+.diff-removed {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+/* 颜色预览 */
+.color-preview {
+    width: 100%;
+    height: 60px;
+    border-radius: 6px;
+    margin: 15px 0;
+    border: 1px solid var(--border-color);
+}
+
+/* 图片预览 */
+.img-preview {
+    max-width: 100%;
+    margin: 15px 0;
+    border-radius: 6px;
+}
+
+.img-preview img {
+    max-width: 100%;
+    border-radius: 6px;
+    height: auto;
+}
+
+/* 二维码 */
+#qr-canvas {
+    margin: 20px auto;
+    display: block;
+}
+
+/* 分隔线 */
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 30px 0;
+}
+
+/* 响应式 - 平板 */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 180px;
+    }
+    
+    .main-content {
+        margin-left: 180px;
+        max-width: calc(100% - 180px);
+    }
+}
+
+/* 响应式 - 手机横屏 */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+    
+    .logo, .nav-section, .footer {
+        display: none;
+    }
+    
+    .nav-item {
+        padding: 15px 10px;
+        text-align: center;
+        font-size: 16px;
+        justify-content: center;
+    }
+    
+    .main-content {
+        margin-left: 60px;
+        max-width: calc(100% - 60px);
+        padding: 15px;
+    }
+    
+    .tool-panel {
+        padding: 20px 15px;
+    }
+    
+    .tool-panel h2 {
+        font-size: 18px;
+    }
+    
+    .diff-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px; /* 防止 iOS 缩放 */
+    }
+}
+
+/* 响应式 - 手机竖屏 */
+@media (max-width: 480px) {
+    body {
+        padding-bottom: 60px;
+    }
+    
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        height: 55px;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-direction: row;
+        padding: 0;
+        width: 100%;
+    }
+
+    .nav-item {
+        padding: 12px 8px;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+    
+    .nav-item::before {
+        font-size: 16px;
+        margin-right: 2px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        margin-bottom: 10px;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .tool-panel {
+        padding: 15px 12px;
+        border-radius: 0;
+    }
+
+    .tool-panel h2 {
+        font-size: 16px;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-group label {
+        font-size: 13px;
+    }
+    
+    .btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+    
+    .result {
+        padding: 12px;
+        font-size: 13px;
+    }
+    
+    .stat-item {
+        padding: 6px 0;
+        font-size: 13px;
+    }
+    
+    .color-preview {
+        height: 40px;
+    }
+    
+    /* 输入框和选择框更大便于触摸 */
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group select,
+    .form-group textarea {
+        padding: 14px 12px;
+        min-height: 44px;
+    }
+    
+    /* 颜色选择器更大 */
+    .form-group input[type="color"] {
+        width: 50px;
+        height: 50px;
+    }
+}

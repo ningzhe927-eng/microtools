@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微工具 - 日常实用工具集合</title>
+    <meta name="description" content="免费的在线工具网站，提供进制转换、时间戳转换、汇率转换、Base64编码、UUID生成、图片压缩、音乐转换等实用工具。">
+    <meta name="keywords" content="在线工具,工具网站,进制转换,时间戳,汇率,Base64,UUID,图片压缩,音乐转换,二维码生成,小工具">
+    <meta name="author" content="MicroTools">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="微工具 - 日常实用工具集合">
+    <meta property="og:description" content="免费的在线工具网站，提供多种实用小工具">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://microtools.example.com">
+    <meta property="og:site_name" content="微工具">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="微工具 - 日常实用工具集合">
+    <meta name="twitter:description" content="免费的在线工具网站，提供多种实用小工具">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://microtools.example.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+    
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧导航 -->
+        <aside class="sidebar">
+            <div class="logo">🛠️ 微工具</div>
+            <nav class="nav-menu">
+                <div class="nav-section">转换类</div>
+                <a href="#" class="nav-item active" data-tool="base">🔄 进制转换</a>
+                <a href="#" class="nav-item" data-tool="timestamp">⏰ 时间戳转换</a>
+                <a href="#" class="nav-item" data-tool="exchange">💱 汇率转换</a>
+                
+                <div class="nav-section">编码类</div>
+                <a href="#" class="nav-item" data-tool="base64">🔤 Base64 编解码</a>
+                <a href="#" class="nav-item" data-tool="urlcode">🔗 URL 编码</a>
+                <a href="#" class="nav-item" data-tool="uuid">🧬 UUID 生成</a>
+                
+                <div class="nav-section">文本类</div>
+                <a href="#" class="nav-item" data-tool="count">📝 字数统计</a>
+                <a href="#" class="nav-item" data-tool="diff">📄 文本差异</a>
+                
+                <div class="nav-section">图片类</div>
+                <a href="#" class="nav-item" data-tool="image2base64">🖼️ 图片转 Base64</a>
+                <a href="#" class="nav-item" data-tool="color">🎨 颜色转换</a>
+                <a href="#" class="nav-item" data-tool="image-compress">📐 图片压缩</a>
+                <a href="#" class="nav-item" data-tool="image-convert">🔃 图片格式转换</a>
+                
+                <div class="nav-section">音乐类</div>
+                <a href="#" class="nav-item" data-tool="audio-convert">🎵 音乐格式转换</a>
+                <a href="#" class="nav-item" data-tool="audio-compress">🎶 音乐压缩</a>
+                
+                <div class="nav-section">二维码</div>
+                <a href="#" class="nav-item" data-tool="qrcode">📱 二维码生成</a>
+                <a href="#" class="nav-item" data-tool="qrdecode">📷 二维码解析</a>
+            </nav>
+            <div class="footer">v1.0.0</div>
+        </aside>
+
+        <!-- 右侧内容 -->
+        <main class="main-content">
+            <!-- 进制转换 -->
+            <div class="tool-panel" id="tool-base">
+                <h2>🔄 进制转换</h2>
+                <div class="form-group">
+                    <label>输入数字</label>
+                    <input type="text" id="base-input" placeholder="输入数字">
+                </div>
+                <div class="btn-group">
+                    <button class="btn" onclick="baseConvert('2')">转二进制</button>
+                    <button class="btn" onclick="baseConvert('8')">转八进制</button>
+                    <button class="btn" onclick="baseConvert('10')">转十进制</button>
+                    <button class="btn" onclick="baseConvert('16')">转十六进制</button>
+                </div>
+                <div class="result" id="base-result"></div>
+            </div>
+
+            <!-- 时间戳转换 -->
+            <div class="tool-panel" id="tool-timestamp" style="display:none">
+                <h2>⏰ 时间戳转换</h2>
+                <div class="form-group">
+                    <label>时间戳 (秒)</label>
+                    <input type="text" id="ts-input" placeholder="输入时间戳，如：1704067200">
+                </div>
+                <button class="btn" onclick="timestampToDate()">转换为日期</button>
+                <div class="result" id="ts-result"></div>
+                
+                <hr>
+                <div class="form-group">
+                    <label>日期时间</label>
+                    <input type="datetime-local" id="date-input">
+                </div>
+                <button class="btn" onclick="dateToTimestamp()">转换为时间戳</button>
+                <div class="result" id="date-result"></div>
+                
+                <hr>
+                <button class="btn btn-secondary" onclick="getCurrentTimestamp()">获取当前时间戳</button>
+            </div>
+
+            <!-- 汇率转换 -->
+            <div class="tool-panel" id="tool-exchange" style="display:none">
+                <h2>💱 汇率转换</h2>
+                <div class="form-group">
+                    <label>从</label>
+                    <select id="ex-from"></select>
+                    <input type="number" id="ex-amount" placeholder="金额" value="1">
+                </div>
+                <div class="form-group">
+                    <label>到</label>
+                    <select id="ex-to"></select>
+                </div>
+                <button class="btn" onclick="exchangeConvert()">转换</button>
+                <div class="result" id="ex-result"></div>
+            </div>
+
+            <!-- Base64 编解码 -->
+            <div class="tool-panel" id="tool-base64" style="display:none">
+                <h2>🔤 Base64 编解码</h2>
+                <div class="form-group">
+                    <label>输入文本</label>
+                    <textarea id="b64-input" rows="4" placeholder="输入要处理的文本"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button class="btn" onclick="base64Encode()">编码</button>
+                    <button class="btn" onclick="base64Decode()">解码</button>
+                </div>
+                <div class="result" id="b64-result"></div>
+            </div>
+
+            <!-- URL 编码 -->
+            <div class="tool-panel" id="tool-urlcode" style="display:none">
+                <h2>🔗 URL 编码</h2>
+                <div class="form-group">
+                    <label>输入文本</label>
+                    <textarea id="url-input" rows="4" placeholder="输入要处理的 URL"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button class="btn" onclick="urlEncode()">编码</button>
+                    <button class="btn" onclick="urlDecode()">解码</button>
+                </div>
+                <div class="result" id="url-result"></div>
+            </div>
+
+            <!-- UUID 生成 -->
+            <div class="tool-panel" id="tool-uuid" style="display:none">
+                <h2>🧬 UUID 生成</h2>
+                <div class="form-group">
+                    <label>生成数量 (1-100)</label>
+                    <input type="number" id="uuid-count" value="1" min="1" max="100">
+                </div>
+                <button class="btn" onclick="generateUuid()">生成 UUID</button>
+                <div class="result" id="uuid-result"></div>
+            </div>
+
+            <!-- 字数统计 -->
+            <div class="tool-panel" id="tool-count" style="display:none">
+                <h2>📝 字数统计</h2>
+                <div class="form-group">
+                    <label>输入文本</label>
+                    <textarea id="count-input" rows="8" placeholder="输入要统计的文本"></textarea>
+                </div>
+                <button class="btn" onclick="countText()">统计</button>
+                <div class="result" id="count-result">
+                    <div class="stat-item">字符数: <span id="stat-chars">0</span></div>
+                    <div class="stat-item">字符数(不含空格): <span id="stat-chars-nospace">0</span></div>
+                    <div class="stat-item">中文字数: <span id="stat-chinese">0</span></div>
+                    <div class="stat-item">行数: <span id="stat-lines">0</span></div>
+                    <div class="stat-item">段落数: <span id="stat-paras">0</span></div>
+                    <div class="stat-item">单词数: <span id="stat-words">0</span></div>
+                </div>
+            </div>
+
+            <!-- 文本差异 -->
+            <div class="tool-panel" id="tool-diff" style="display:none">
+                <h2>📄 文本差异</h2>
+                <div class="diff-container">
+                    <div class="form-group">
+                        <label>原文</label>
+                        <textarea id="diff-left" rows="6" placeholder="输入原文"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>修改后</label>
+                        <textarea id="diff-right" rows="6" placeholder="输入修改后的文本"></textarea>
+                    </div>
+                </div>
+                <button class="btn" onclick="compareDiff()">比较差异</button>
+                <div class="result" id="diff-result"></div>
+            </div>
+
+            <!-- 图片转 Base64 -->
+            <div class="tool-panel" id="tool-image2base64" style="display:none">
+                <h2>🖼️ 图片转 Base64</h2>
+                <div class="form-group">
+                    <label>选择图片</label>
+                    <input type="file" id="img-input" accept="image/*" onchange="imageToBase64()">
+                </div>
+                <div class="result" id="img-result"></div>
+            </div>
+
+            <!-- 颜色转换 -->
+            <div class="tool-panel" id="tool-color" style="display:none">
+                <h2>🎨 颜色转换</h2>
+                <div class="form-group">
+                    <label>选择颜色</label>
+                    <input type="color" id="color-picker" value="#3498db" onchange="colorConvert()">
+                    <input type="text" id="color-input" value="#3498db" onchange="colorConvertFromText()">
+                </div>
+                <div class="color-preview" id="color-preview"></div>
+                <div class="result" id="color-result">
+                    <div class="stat-item">HEX: <span id="color-hex">#3498db</span></div>
+                    <div class="stat-item">RGB: <span id="color-rgb">rgb(52, 152, 219)</span></div>
+                    <div class="stat-item">HSL: <span id="color-hsl">hsl(204, 70%, 53%)</span></div>
+                </div>
+            </div>
+
+            <!-- 图片压缩 -->
+            <div class="tool-panel" id="tool-image-compress" style="display:none">
+                <h2>📐 图片压缩</h2>
+                <div class="form-group">
+                    <label>选择图片 (支持多选)</label>
+                    <input type="file" id="compress-input" accept="image/*" multiple onchange="compressImage()">
+                </div>
+                <div class="form-group">
+                    <label>压缩质量: <span id="compress-quality-value">80</span>%</label>
+                    <input type="range" id="compress-quality" min="10" max="100" value="80" oninput="document.getElementById('compress-quality-value').textContent = this.value">
+                </div>
+                <div class="form-group">
+                    <label>输出格式</label>
+                    <select id="compress-format">
+                        <option value="image/jpeg">JPEG (推荐)</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>最大宽度 (像素，0为不限制)</label>
+                    <input type="number" id="compress-width" value="1920" min="0" max="10000">
+                </div>
+                <div class="form-group">
+                    <label>最大高度 (像素，0为不限制)</label>
+                    <input type="number" id="compress-height" value="0" min="0" max="10000">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="compress-aspect" checked> 保持纵横比
+                    </label>
+                </div>
+                <button class="btn" onclick="compressImage()">压缩图片</button>
+                <div class="result" id="compress-result"></div>
+            </div>
+
+            <!-- 图片格式转换 -->
+            <div class="tool-panel" id="tool-image-convert" style="display:none">
+                <h2>🔃 图片格式转换</h2>
+                <div class="form-group">
+                    <label>选择图片 (支持多选)</label>
+                    <input type="file" id="convert-input" accept="image/*" multiple onchange="convertImage()">
+                </div>
+                <div class="form-group">
+                    <label>目标格式</label>
+                    <select id="convert-format">
+                        <option value="image/png">PNG</option>
+                        <option value="image/jpeg">JPEG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="convertImage()">转换格式</button>
+                <div class="result" id="convert-result"></div>
+            </div>
+
+            <!-- 二维码生成 -->
+            <div class="tool-panel" id="tool-qrcode" style="display:none">
+                <h2>📱 二维码生成</h2>
+                <div class="form-group">
+                    <label>输入内容</label>
+                    <textarea id="qr-input" rows="3" placeholder="输入文本或链接"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>尺寸 (像素)</label>
+                    <input type="number" id="qr-size" value="200" min="100" max="500">
+                </div>
+                
+                <div class="form-group">
+                    <label>前景色</label>
+                    <input type="color" id="qr-fg-color" value="#000000">
+                </div>
+                
+                <div class="form-group">
+                    <label>背景色</label>
+                    <input type="color" id="qr-bg-color" value="#ffffff">
+                </div>
+                
+                <div class="form-group">
+                    <label>边距</label>
+                    <input type="number" id="qr-margin" value="2" min="0" max="10">
+                </div>
+                
+                <div class="form-group">
+                    <label>容错级别</label>
+                    <select id="qr-error-level">
+                        <option value="L">低 (7%)</option>
+                        <option value="M">中 (15%)</option>
+                        <option value="Q" selected>较高 (25%)</option>
+                        <option value="H">高 (30%)</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="generateQrcode()">生成二维码</button>
+                <div class="result" id="qr-result"></div>
+                <div id="qr-preview" style="display:none; margin-top:15px;">
+                    <canvas id="qr-canvas"></canvas>
+                    <button class="btn btn-secondary" id="qr-download" style="margin-top:10px;" onclick="downloadQrcode()">下载二维码</button>
+                </div>
+            </div>
+
+            <!-- 二维码解析 -->
+            <div class="tool-panel" id="tool-qrdecode" style="display:none">
+                <h2>📷 二维码解析</h2>
+                <div class="form-group">
+                    <label>选择二维码图片</label>
+                    <input type="file" id="qrfile-input" accept="image/*" onchange="decodeQrcode()">
+                </div>
+                <div class="result" id="qrdecode-result"></div>
+            </div>
+
+            <!-- 音乐格式转换 -->
+            <div class="tool-panel" id="tool-audio-convert" style="display:none">
+                <h2>🎵 音乐格式转换</h2>
+                <div class="form-group">
+                    <label>选择音乐文件 (支持多选)</label>
+                    <input type="file" id="audio-convert-input" accept="audio/*" multiple>
+                </div>
+                <div class="form-group">
+                    <label>目标格式</label>
+                    <select id="audio-convert-format">
+                        <option value="mp3">MP3</option>
+                        <option value="wav">WAV</option>
+                        <option value="ogg">OGG</option>
+                        <option value="aac">AAC</option>
+                        <option value="flac">FLAC</option>
+                        <option value="m4a">M4A</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>音频码率</label>
+                    <select id="audio-convert-bitrate">
+                        <option value="128">128 kbps (低)</option>
+                        <option value="192">192 kbps (中)</option>
+                        <option value="256">256 kbps (高)</option>
+                        <option value="320" selected>320 kbps (最高)</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="convertAudio()">转换音乐</button>
+                <div class="result" id="audio-convert-result"></div>
+            </div>
+
+            <!-- 音乐压缩 -->
+            <div class="tool-panel" id="tool-audio-compress" style="display:none">
+                <h2>🎶 音乐压缩</h2>
+                <div class="form-group">
+                    <label>选择音乐文件 (支持多选)</label>
+                    <input type="file" id="audio-compress-input" accept="audio/*" multiple>
+                </div>
+                <div class="form-group">
+                    <label>压缩质量: <span id="audio-compress-quality-value">192</span> kbps</label>
+                    <input type="range" id="audio-compress-quality" min="64" max="320" value="192" step="32" oninput="document.getElementById('audio-compress-quality-value').textContent = this.value">
+                </div>
+                <div class="form-group">
+                    <label>输出格式</label>
+                    <select id="audio-compress-format">
+                        <option value="mp3">MP3</option>
+                        <option value="ogg">OGG</option>
+                        <option value="m4a">M4A</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="compressAudio()">压缩音乐</button>
+                <div class="result" id="audio-compress-result"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 外部库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.10.1/dist/ffmpeg.min.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
